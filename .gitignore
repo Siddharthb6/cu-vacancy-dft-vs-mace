@@ -1,0 +1,10 @@
+POTCAR*
+WAVECAR
+CHG
+CHGCAR
+vasprun.xml
+OUTCAR
+*.model
+__pycache__/
+*.log
+nohup.out
