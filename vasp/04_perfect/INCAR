@@ -1,0 +1,12 @@
+SYSTEM = Cu perfect 108-atom supercell
+PREC   = Accurate
+ENCUT  = 520
+ISMEAR = 1
+SIGMA  = 0.2
+EDIFF  = 1E-6
+NELM   = 120
+KPAR   = 4
+NCORE  = 4
+LWAVE  = .FALSE.
+LCHARG = .FALSE.
+LREAL  = .FALSE.

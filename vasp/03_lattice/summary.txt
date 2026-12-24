@@ -1,0 +1,2 @@
+relax1: V = 11.79 A^3/atom, a = 3.6129 A, pressure = 0.13 kB, E0 = -.37523262E+01 eV/atom
+relax2: V = 11.79 A^3/atom, a = 3.6129 A, pressure = 0.13 kB, E0 = -.37496544E+01 eV/atom
