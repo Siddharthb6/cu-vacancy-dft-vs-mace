@@ -38,8 +38,9 @@ Supercell size (MACE, at the PBE lattice constant):
 | 500 | 1.0624 | 0.0 |
 | 864 | 1.0624 | 0.0 |
 
-108 atoms is within 2 meV of the large-cell limit, so the 108-atom DFT value needs no
-meaningful size correction.
+In MACE, 108 atoms is within 2 meV of the large-cell limit, which suggests the
+108-atom DFT value needs no meaningful size correction (DFT size convergence was not
+tested directly).
 
 ## Methods
 
@@ -48,11 +49,15 @@ Formation energy: Ef = E(N-1) - (N-1)/N * E(N), with both cells at the same volu
 **DFT.** VASP 6.4.3, PAW PBE (Cu_pv), ENCUT = 520 eV, Methfessel-Paxton smearing
 (ISMEAR = 1, SIGMA = 0.2 eV), EDIFF = 1e-6 (1e-7 for bulk tests), LREAL = .FALSE.
 Gamma-centred k-meshes: 16x16x16 for the primitive cell, 4x4x4 for the 108-atom
-supercell (similar or denser k-point spacing). Cutoff and k-points were converged to
-about 1 meV/atom (`vasp/01_encut`, `vasp/02_kpoints`). The lattice constant comes
+supercell (similar or denser k-point spacing). For ENCUT >= 520 eV the total energy
+varies by about 2 meV/atom (`vasp/01_encut`), and k-points were converged to about
+1 meV/atom (`vasp/02_kpoints`). The lattice constant comes
 from a Birch-Murnaghan fit to a fixed-volume E-V scan (`vasp/03b_ev_scan`,
 `analysis/fit_dft_eos.py`). A direct ISIF = 3 relaxation at 520 eV gave 3.613 A,
-because of Pulay stress at this cutoff, so it was not used (`vasp/03_lattice`).
+although the E-V scan at the same settings places the minimum at 3.633 A (the energy
+slope at 3.613 A corresponds to about 22 kbar). The stress tensor is therefore not
+reliable at this cutoff, most likely due to basis-set (Pulay) error, so the E-V fit
+was used (`vasp/03_lattice`).
 The vacancy cell was relaxed with IBRION = 2, ISIF = 2, EDIFFG = -0.01 eV/A.
 Energies are E0 (sigma -> 0); using F instead changes Ef by less than 1 meV.
 
